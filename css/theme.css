@@ -1,0 +1,69 @@
+/* =========================================================
+   THEME FILE  –  this is the only file you need to restyle the app.
+   Change a value, save, reload. Everything else reads from here.
+
+   Colors can be any CSS color: #ff5c8a, rgb(255 92 138), hsl(340 100% 68%)...
+   ========================================================= */
+
+/* Fonts: pick any font from fonts.google.com, paste its @import here,
+   then put its name in --font-body / --font-heading below. */
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Nunito+Sans:wght@400;600;700&display=swap");
+
+:root {
+  /* ---------- Colors (light mode) ---------- */
+  --color-bg:          #ffffff;   /* page background */
+  --color-surface:     #f6f2fb;   /* cards, inputs, calendar days */
+  --color-surface-2:   #ece5f6;   /* hovered / pressed cards */
+  --color-text:        #241a33;   /* main text */
+  --color-text-soft:   #6f6480;   /* secondary text, labels */
+  --color-primary:     #5b2a86;   /* header, active tab, buttons */
+  --color-on-primary:  #ffffff;   /* text on top of primary */
+  --color-accent:      #ff5c8a;   /* checkmarks, today, highlights */
+  --color-on-accent:   #ffffff;
+  --color-line:        #e3dbee;   /* thin borders and dividers */
+  --color-danger:      #d93a4f;   /* delete buttons */
+
+  /* ---------- Fonts ---------- */
+  --font-body:    "Nunito Sans", system-ui, sans-serif;
+  --font-heading: "Sora", system-ui, sans-serif;
+  --text-size:        17px;       /* normal text */
+  --text-size-small:  14px;
+  --title-size:       34px;       /* big date at the top */
+  --heading-weight:   700;
+
+  /* ---------- Shape & spacing ---------- */
+  --radius:        16px;          /* roundness of cards (0 = square) */
+  --radius-small:  10px;          /* roundness of buttons, inputs */
+  --space:         16px;          /* base gap; most spacing is a multiple of this */
+  --shadow:        0 6px 20px rgb(60 20 100 / 0.10);
+
+  /* ---------- Header ---------- */
+  --header-bg:     var(--color-primary);
+  --header-text:   var(--color-on-primary);
+
+  /* ---------- Bottom tab bar ---------- */
+  --tabbar-bg:     var(--color-bg);
+  --tabbar-icon:   var(--color-text-soft);
+  --tabbar-active: var(--color-primary);
+
+  /* ---------- Animation ---------- */
+  --anim-speed:    320ms;         /* how long animations take (0ms = off) */
+  --anim-easing:   cubic-bezier(.2, .8, .2, 1.1);
+}
+
+/* ---------- Dark mode: only list what changes ---------- */
+:root[data-theme="dark"] {
+  --color-bg:          #160f20;
+  --color-surface:     #221933;
+  --color-surface-2:   #2e2343;
+  --color-text:        #f3eefa;
+  --color-text-soft:   #a99cbd;
+  --color-primary:     #b48cf0;
+  --color-on-primary:  #160f20;
+  --color-accent:      #ff7aa0;
+  --color-on-accent:   #160f20;
+  --color-line:        #33284a;
+  --shadow:            0 6px 20px rgb(0 0 0 / 0.4);
+  --header-bg:         #2a1d40;
+  --header-text:       #f3eefa;
+}
