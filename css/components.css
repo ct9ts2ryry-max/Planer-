@@ -1,0 +1,67 @@
+/* =========================================================
+   COMPONENTS  –  shared building blocks used across the app.
+   They read their look from theme.css, so changing a setting there
+   changes every button / chip / card at once.
+
+   The trick that lets each view look unique: every component reads
+   its own small settings (like --btn-bg). A view can change those
+   settings just inside itself, for example in views/note.css:
+       .note-page { --btn-radius: var(--radius-pill); }
+   and only the buttons on that page become round.
+   ========================================================= */
+
+/* ---------- Buttons ----------
+   Use: <button class="btn">          solid, main color
+        <button class="btn btn-accent">   solid, accent color
+        <button class="btn btn-soft">     light background
+        <button class="btn btn-ghost">    no background, just text
+        <button class="btn btn-danger">   red text, for delete
+   Add  btn-icon  for a round button with only an icon,
+        btn-pill  for fully round ends.                        */
+.btn {
+  --btn-bg:     var(--color-primary);
+  --btn-color:  var(--color-on-primary);
+  --btn-border: 0;
+  --btn-shadow: none;
+
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1);
+  min-height: var(--btn-height); padding: 0 var(--btn-pad-x);
+  border: var(--btn-border); border-radius: var(--btn-radius);
+  background: var(--btn-bg); color: var(--btn-color); box-shadow: var(--btn-shadow);
+  font-weight: var(--btn-weight); line-height: 1; white-space: nowrap;
+  transition: transform var(--anim-fast) var(--ease-out),
+              background-color var(--anim-fast) var(--ease-out),
+              opacity var(--anim-fast) var(--ease-out);
+}
+.btn:active { transform: scale(var(--btn-press)); }
+.btn svg { width: 22px; height: 22px; flex: none; }
+
+.btn-accent { --btn-bg: var(--color-accent);  --btn-color: var(--color-on-accent); }
+.btn-soft   { --btn-bg: var(--color-surface); --btn-color: var(--color-primary); }
+.btn-ghost  { --btn-bg: transparent;          --btn-color: var(--color-text-soft); }
+.btn-danger { --btn-bg: transparent;          --btn-color: var(--color-danger); }
+.btn-pill   { --btn-radius: var(--radius-pill); }
+.btn-icon   { --btn-radius: var(--radius-pill); width: var(--btn-height); padding: 0; }
+
+/* older names, still used in a few places */
+.btn.ghost  { --btn-bg: transparent; --btn-color: var(--color-text-soft); }
+.btn.danger { --btn-bg: transparent; --btn-color: var(--color-danger); }
+
+/* ---------- Chip: a small rounded label (dates, tags) ---------- */
+.chip {
+  --chip-bg:    var(--color-surface);
+  --chip-color: var(--color-text-soft);
+  display: inline-flex; align-items: center; gap: var(--space-1);
+  padding: var(--space-1) var(--space-3); border-radius: var(--radius-pill);
+  background: var(--chip-bg); color: var(--chip-color);
+  font-size: var(--text-size-small); font-weight: 600; line-height: 1.4;
+}
+
+/* ---------- Card: a rounded box ---------- */
+.card {
+  --card-bg: var(--color-surface);
+  background: var(--card-bg); border-radius: var(--radius-m); padding: var(--space-4);
+}
+
+/* ---------- Divider: a thin line ---------- */
+.divider { border: 0; border-top: var(--border); margin: var(--space-4) 0; }

@@ -52,12 +52,7 @@ input[type=text], input[type=time], input[type=search], textarea {
   border-radius: var(--radius-small); padding: 11px 12px; font-size: 16px; width: 100%;
 }
 textarea { resize: vertical; min-height: 110px; line-height: 1.5; }
-.btn {
-  border: 0; border-radius: var(--radius-small); min-height: 44px; padding: 0 18px;
-  background: var(--color-primary); color: var(--color-on-primary); font-weight: 700;
-}
-.btn.ghost { background: transparent; color: var(--color-text-soft); }
-.btn.danger { background: transparent; color: var(--color-danger); }
+/* .btn buttons are styled in components.css */
 
 .tasks { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
 .task {
@@ -124,27 +119,9 @@ textarea { resize: vertical; min-height: 110px; line-height: 1.5; }
 }
 .fab[hidden] { display: none; }
 
-/* ---------- Note editor: full screen, only the note ---------- */
-.editor {
-  position: fixed; inset: 0; z-index: 100; width: 100vw; height: 100vh; height: 100dvh;
-  background: var(--editor-bg); color: var(--color-text);
-  display: flex; flex-direction: column;
-  padding: env(safe-area-inset-top) max(var(--space), calc(50vw - 320px)) env(safe-area-inset-bottom);
-}
-.editor[hidden] { display: none; }
+/* ---------- Single note page: its look is in css/views/note.css ---------- */
 body.editing { overflow: hidden; }
 body.editing .fab, body.editing .tabbar, body.editing .top, body.editing main { display: none; }
-.editor-bar { display: flex; align-items: center; gap: 14px; min-height: 52px; }
-.editor-bar .spacer { flex: 1; }
-.link-btn { background: none; border: 0; padding: 6px 0; color: var(--editor-tint); font-size: var(--text-size); display: inline-flex; align-items: center; gap: 2px; }
-.link-btn span { font-size: 30px; line-height: 0; margin-top: -3px; }
-.link-btn svg { width: 22px; height: 22px; }
-.link-btn.strong { font-weight: 700; }
-.editor-date { text-align: center; color: var(--color-text-soft); font-size: 13px; margin: 0 0 6px; }
-.editor .editor-title, .editor .editor-body { border: 0; outline: 0; background: none; padding: 0; width: 100%; border-radius: 0; box-shadow: none; }
-.editor .editor-title { font-family: var(--font-heading); font-size: var(--editor-title-size); font-weight: 700; margin-bottom: 8px; }
-.editor .editor-body { flex: 1; resize: none; font-size: var(--editor-text-size); line-height: 1.5; min-height: 0; }
-.editor-title:focus-visible, .editor-body:focus-visible { outline: 0; }
 
 /* ---------- Bottom tab bar ---------- */
 .tabbar {
