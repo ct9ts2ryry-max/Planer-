@@ -46,6 +46,13 @@
   --tabbar-icon:   var(--color-text-soft);
   --tabbar-active: var(--color-primary);
 
+  /* ---------- Notes ---------- */
+  --notes-list-bg:     var(--color-surface);  /* the box behind the list of notes */
+  --editor-bg:         var(--color-bg);       /* the page you write a note on */
+  --editor-tint:       var(--color-accent);   /* "‹ Notes", trash and Done buttons */
+  --editor-title-size: 26px;
+  --editor-text-size:  17px;
+
   /* ---------- Animation ---------- */
   --anim-speed:    320ms;         /* how long animations take (0ms = off) */
   --anim-easing:   cubic-bezier(.2, .8, .2, 1.1);
