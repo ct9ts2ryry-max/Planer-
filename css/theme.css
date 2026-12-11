@@ -1,6 +1,13 @@
 /* =========================================================
-   THEME FILE  –  this is the only file you need to restyle the app.
-   Change a value, save, reload. Everything else reads from here.
+   THEME FILE  –  the app-wide look: colors, fonts, spacing, corners,
+   shadows, buttons and animation speed. Change a value, save, reload.
+
+   How the styling files fit together:
+     theme.css        <- you are here. Shared settings ("tokens").
+     components.css   shared building blocks: buttons, chips, cards.
+     app.css          page layout (you rarely need to touch it).
+     views/note.css   the single note page's own unique look.
+   A view file can override any setting below just for that view.
 
    Colors can be any CSS color: #ff5c8a, rgb(255 92 138), hsl(340 100% 68%)...
    ========================================================= */
@@ -31,11 +38,40 @@
   --title-size:       34px;       /* big date at the top */
   --heading-weight:   700;
 
-  /* ---------- Shape & spacing ---------- */
-  --radius:        16px;          /* roundness of cards (0 = square) */
-  --radius-small:  10px;          /* roundness of buttons, inputs */
-  --space:         16px;          /* base gap; most spacing is a multiple of this */
+  /* ---------- Spacing scale ----------
+     Use these steps everywhere instead of random pixel numbers,
+     so the whole app keeps the same rhythm. */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   24px;
+  --space-6:   32px;
+  --space-7:   48px;
+  --space:     var(--space-4);    /* the "normal" gap (older name, still used) */
+
+  /* ---------- Roundness scale (0 = square corners) ---------- */
+  --radius-s:     10px;           /* small things: inputs, small buttons */
+  --radius-m:     16px;           /* cards */
+  --radius-l:     24px;           /* big sheets and panels */
+  --radius-pill:  999px;          /* fully round ends */
+  --radius:        var(--radius-m);   /* older names, still used */
+  --radius-small:  var(--radius-s);
+
+  /* ---------- Borders & shadows ---------- */
+  --border-width:  1px;
+  --border:        var(--border-width) solid var(--color-line);
+  --shadow-s:      0 1px 3px rgb(60 20 100 / 0.10);
   --shadow:        0 6px 20px rgb(60 20 100 / 0.10);
+  --shadow-l:      0 16px 40px rgb(60 20 100 / 0.16);
+
+  /* ---------- Buttons (shared look for every button) ----------
+     Each view can override these inside its own file to get its own look. */
+  --btn-height:    44px;
+  --btn-pad-x:     var(--space-4);
+  --btn-radius:    var(--radius-s);
+  --btn-weight:    700;
+  --btn-press:     0.94;          /* how much a button shrinks when pressed (1 = not at all) */
 
   /* ---------- Header ---------- */
   --header-bg:     var(--color-primary);
@@ -46,16 +82,17 @@
   --tabbar-icon:   var(--color-text-soft);
   --tabbar-active: var(--color-primary);
 
-  /* ---------- Notes ---------- */
+  /* ---------- Notes list ---------- */
   --notes-list-bg:     var(--color-surface);  /* the box behind the list of notes */
-  --editor-bg:         var(--color-bg);       /* the page you write a note on */
-  --editor-tint:       var(--color-accent);   /* "‹ Notes", trash and Done buttons */
-  --editor-title-size: 26px;
-  --editor-text-size:  17px;
+  /* The single note page has its own settings in css/views/note.css */
 
   /* ---------- Animation ---------- */
-  --anim-speed:    320ms;         /* how long animations take (0ms = off) */
-  --anim-easing:   cubic-bezier(.2, .8, .2, 1.1);
+  --anim-speed:    320ms;         /* normal animations (0ms = off) */
+  --anim-fast:     160ms;         /* small things: button presses, fades */
+  --anim-slow:     520ms;         /* big things: whole pages */
+  --anim-easing:   cubic-bezier(.2, .8, .2, 1.1);   /* slight bounce at the end */
+  --ease-out:      cubic-bezier(.2, .8, .2, 1);     /* smooth stop, no bounce */
+  --ease-in:       cubic-bezier(.5, 0, .75, 0);     /* for things leaving */
 }
 
 /* ---------- Dark mode: only list what changes ---------- */
@@ -70,7 +107,9 @@
   --color-accent:      #ff7aa0;
   --color-on-accent:   #160f20;
   --color-line:        #33284a;
+  --shadow-s:          0 1px 3px rgb(0 0 0 / 0.4);
   --shadow:            0 6px 20px rgb(0 0 0 / 0.4);
+  --shadow-l:          0 16px 40px rgb(0 0 0 / 0.5);
   --header-bg:         #2a1d40;
   --header-text:       #f3eefa;
 }

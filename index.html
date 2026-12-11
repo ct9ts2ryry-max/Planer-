@@ -14,7 +14,9 @@
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/views/note.css">
 </head>
 <body>
 <div class="app">
@@ -59,18 +61,21 @@
 
   <button class="fab" id="fab" aria-label="New note" hidden>+</button>
 
-  <!-- NOTE EDITOR: a full screen page, just the note -->
-  <div class="editor" id="editor" hidden>
-    <div class="editor-bar">
-      <button type="button" class="link-btn" id="note-back"><span aria-hidden="true">&#8249;</span> Notes</button>
+  <!-- SINGLE NOTE PAGE: full screen, just the note. Its look lives in css/views/note.css -->
+  <div class="note-page" id="editor" hidden>
+    <div class="note-bar">
+      <button type="button" class="btn btn-soft note-back" id="note-back"><span aria-hidden="true">&#8249;</span> Notes</button>
       <span class="spacer"></span>
-      <button type="button" class="link-btn" id="note-delete" aria-label="Delete note">
+      <button type="button" class="btn btn-soft btn-icon" id="note-delete" aria-label="Delete note">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
-      <button type="button" class="link-btn strong" id="note-done">Done</button>
+      <button type="button" class="btn btn-accent note-done" id="note-done">Done</button>
     </div>
-    <p class="editor-date" id="note-date"></p>
-    <input type="text" class="editor-title" id="note-title" placeholder="Title" autocomplete="off">
-    <textarea class="editor-body" id="note-body" placeholder="Start writing…"></textarea>
+    <div class="note-sheet">
+      <p class="chip note-date" id="note-date"></p>
+      <input type="text" class="note-title-input" id="note-title" placeholder="Title" autocomplete="off">
+      <div class="note-title-mark" aria-hidden="true"></div>
+      <textarea class="note-body-input" id="note-body" placeholder="Start writing…"></textarea>
+    </div>
   </div>
 
   <footer class="tabbar">

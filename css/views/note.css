@@ -1,0 +1,103 @@
+/* =========================================================
+   SINGLE NOTE PAGE  –  its own look: a sheet of lined notebook paper.
+   Everything you might want to change is in the settings block
+   right below. The rest of the file uses those settings.
+   ========================================================= */
+
+.note-page {
+  /* ---- Paper ---- */
+  --note-paper:        #fffdf8;                 /* page color */
+  --note-text:         var(--color-text);
+  --note-rule:         #ebe4f3;                 /* the writing lines (transparent = no lines) */
+  --note-margin-line:  rgb(255 92 138 / .45);   /* the pink line on the left (transparent = none) */
+  --note-line-height:  30px;                    /* distance between writing lines */
+  --note-pad-x:        30px;                    /* space between screen edge and text */
+
+  /* ---- Text ---- */
+  --note-title-font:   var(--font-heading);
+  --note-title-size:   28px;
+  --note-text-size:    17px;
+  --note-title-mark:   var(--color-accent);     /* small bar under the title (transparent = none) */
+
+  /* ---- Top buttons ---- */
+  --note-bar-bg:       rgb(255 253 248 / .82);  /* see-through bar behind the buttons */
+  --note-tint:         var(--color-primary);    /* color of "Notes" and trash buttons */
+
+  /* ---- Shared button settings, changed only on this page ---- */
+  --btn-radius:        var(--radius-pill);
+  --btn-height:        40px;
+  --btn-pad-x:         var(--space-4);
+}
+:root[data-theme="dark"] .note-page {
+  --note-paper:        #1b1426;
+  --note-rule:         #2b2140;
+  --note-margin-line:  rgb(255 122 160 / .35);
+  --note-bar-bg:       rgb(27 20 38 / .82);
+}
+
+/* ---------- The page itself ---------- */
+.note-page {
+  position: fixed; inset: 0; z-index: 100;
+  height: 100vh; height: 100dvh;
+  display: flex; flex-direction: column;
+  background: var(--note-paper); color: var(--note-text);
+}
+.note-page[hidden] { display: none; }
+
+/* the pink margin line running down the page */
+.note-page::before {
+  content: ""; position: absolute; top: 0; bottom: 0; z-index: 0; pointer-events: none;
+  left: max(calc(var(--note-pad-x) - 12px), calc(50vw - 320px + var(--note-pad-x) - 12px));
+  border-left: 2px solid var(--note-margin-line);
+}
+
+/* ---------- Top bar: Notes / trash / Done ---------- */
+.note-bar {
+  position: relative; z-index: 2;
+  display: flex; align-items: center; gap: var(--space-2);
+  padding: calc(env(safe-area-inset-top) + var(--space-2)) var(--space-3) var(--space-2);
+  background: var(--note-bar-bg);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.note-bar .spacer { flex: 1; }
+.note-bar .btn-soft { --btn-color: var(--note-tint); }
+.note-back { padding-left: var(--space-3); }
+.note-back span { font-size: 28px; line-height: 0; margin-top: -3px; }
+
+/* "Done" only shows while you are typing, like on iPhone */
+.note-done { transition: opacity var(--anim-fast) var(--ease-out), transform var(--anim-fast) var(--ease-out); }
+.note-page:not(:focus-within) .note-done { opacity: 0; transform: scale(.8); pointer-events: none; }
+
+/* ---------- Writing area ---------- */
+.note-sheet {
+  position: relative; z-index: 1; flex: 1; min-height: 0;
+  display: flex; flex-direction: column;
+  width: 100%; max-width: 640px; margin: 0 auto;
+  padding: var(--space-3) var(--note-pad-x) env(safe-area-inset-bottom);
+}
+.note-date { align-self: flex-start; margin-bottom: var(--space-4); }
+
+.note-page .note-title-input,
+.note-page .note-body-input {
+  border: 0; outline: 0; background: transparent; padding: 0; width: 100%;
+  border-radius: 0; box-shadow: none; color: inherit;
+}
+.note-page .note-title-input {
+  font-family: var(--note-title-font); font-size: var(--note-title-size);
+  font-weight: var(--heading-weight); line-height: 1.2; letter-spacing: -.01em;
+}
+.note-title-mark {
+  width: 36px; height: 4px; border-radius: var(--radius-pill);
+  background: var(--note-title-mark); margin: var(--space-3) 0 var(--space-2);
+}
+/* the writing lines scroll together with the text */
+.note-page .note-body-input {
+  flex: 1; min-height: 0; resize: none;
+  font-size: var(--note-text-size); line-height: var(--note-line-height);
+  background-image: linear-gradient(to bottom, transparent calc(var(--note-line-height) - 1px), var(--note-rule) 0);
+  background-size: 100% var(--note-line-height);
+  background-attachment: local;
+}
+.note-page .note-title-input::placeholder,
+.note-page .note-body-input::placeholder { color: var(--color-text-soft); opacity: .7; }
+.note-title-input:focus-visible, .note-body-input:focus-visible { outline: 0; }
