@@ -126,14 +126,14 @@ textarea { resize: vertical; min-height: 110px; line-height: 1.5; }
 
 /* ---------- Note editor: full screen, only the note ---------- */
 .editor {
-  position: fixed; inset: 0; z-index: 30; max-width: 640px; margin: 0 auto;
+  position: fixed; inset: 0; z-index: 100; width: 100vw; height: 100vh; height: 100dvh;
   background: var(--editor-bg); color: var(--color-text);
   display: flex; flex-direction: column;
-  padding: env(safe-area-inset-top) var(--space) env(safe-area-inset-bottom);
+  padding: env(safe-area-inset-top) max(var(--space), calc(50vw - 320px)) env(safe-area-inset-bottom);
 }
 .editor[hidden] { display: none; }
 body.editing { overflow: hidden; }
-body.editing .fab { display: none; }
+body.editing .fab, body.editing .tabbar, body.editing .top, body.editing main { display: none; }
 .editor-bar { display: flex; align-items: center; gap: 14px; min-height: 52px; }
 .editor-bar .spacer { flex: 1; }
 .link-btn { background: none; border: 0; padding: 6px 0; color: var(--editor-tint); font-size: var(--text-size); display: inline-flex; align-items: center; gap: 2px; }
