@@ -49,14 +49,13 @@ window.Anim = (() => {
       ], { easing: 'ease-in' });
     },
 
-    /* The note editor slides up / down */
-    sheetOpen(sheet, backdrop) {
-      run(backdrop, [{ opacity: 0 }, { opacity: 1 }]);
-      return run(sheet, [{ transform: 'translateY(100%)' }, { transform: 'none' }]);
+    /* A note opens full screen: slides in from the right, like iPhone Notes */
+    noteOpen(page) {
+      return run(page, [{ transform: 'translateX(100%)' }, { transform: 'none' }], { easing: 'cubic-bezier(.2, .8, .2, 1)' });
     },
-    sheetClose(sheet, backdrop) {
-      run(backdrop, [{ opacity: 1 }, { opacity: 0 }]);
-      return run(sheet, [{ transform: 'none' }, { transform: 'translateY(100%)' }], { easing: 'ease-in' });
+    /* ...and slides back out when you go back to the list */
+    noteClose(page) {
+      return run(page, [{ transform: 'none' }, { transform: 'translateX(100%)' }], { easing: 'ease-in' });
     },
 
     /* All tasks for the day are done 🎉 – make something fun happen here */

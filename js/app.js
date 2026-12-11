@@ -145,45 +145,70 @@
   });
 
   /* ---------- Notes ---------- */
+  const noteDate = t => {
+    const d = new Date(t), k = key(d);
+    if (k === todayKey()) return d.toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
+    if (k === key(addDays(new Date(), -1))) return 'Yesterday';
+    return fmt(d, { day: 'numeric', month: 'short', year: d.getFullYear() === new Date().getFullYear() ? undefined : 'numeric' });
+  };
+  const firstLine = s => (s || '').split('\n').map(l => l.trim()).find(Boolean) || 'No additional text';
+
   function renderNotes() {
-    const q = $('#note-search').value.trim().toLowerCase();
-    const list = data.notes.filter(n => !q || (n.title + ' ' + n.body).toLowerCase().includes(q)).sort((a, b) => b.updated - a.updated);
+    const list = [...data.notes].sort((a, b) => b.updated - a.updated);
     $('#notes').innerHTML = list.length ? list.map(n => `<li><button class="note" data-id="${esc(n.id)}">
-        <h3>${esc(n.title || 'Untitled')}</h3><p>${esc(n.body)}</p>
-        <time>${esc(new Date(n.updated).toLocaleString(locale, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }))}</time></button></li>`).join('')
-      : `<li class="empty">${q ? 'No notes match.' : 'No notes yet. Tap + to write one.'}</li>`;
+        <span class="note-title">${esc(n.title || 'New note')}</span>
+        <span class="note-meta"><time>${esc(noteDate(n.updated))}</time> ${esc(firstLine(n.body))}</span></button></li>`).join('')
+      : '<li class="empty">No notes yet. Tap + to write one.</li>';
     header();
   }
-  $('#note-search').addEventListener('input', renderNotes);
   $('#notes').addEventListener('click', e => { const b = e.target.closest('.note'); if (b) openNote(data.notes.find(n => n.id === b.dataset.id)); });
   $('#fab').addEventListener('click', () => openNote(null));
 
+  // The editor saves as you type. An empty note is thrown away when you leave it.
   function openNote(n) {
+    if (!n) { n = { id: id(), title: '', body: '', updated: Date.now() }; data.notes.push(n); }
     editing = n;
-    $('#note-title').value = n ? n.title : '';
-    $('#note-body').value = n ? n.body : '';
-    $('#note-delete').hidden = !n;
-    $('#sheet').hidden = $('#sheet-bg').hidden = false;
-    Anim.sheetOpen($('#sheet'), $('#sheet-bg'));
-    if (!n) $('#note-title').focus();
+    $('#note-title').value = n.title;
+    $('#note-body').value = n.body;
+    $('#note-date').textContent = new Date(n.updated).toLocaleString(locale, { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    $('#editor').hidden = false;
+    document.body.classList.add('editing');
+    Anim.noteOpen($('#editor'));
+    (n.title || n.body ? $('#note-body') : $('#note-title')).focus({ preventScroll: true });
+  }
+  function saveNote() {
+    if (!editing) return;
+    editing.title = $('#note-title').value.trim();
+    editing.body = $('#note-body').value;
+    editing.updated = Date.now();
+    save();
   }
   async function closeNote() {
-    await Anim.sheetClose($('#sheet'), $('#sheet-bg'));
-    $('#sheet').hidden = $('#sheet-bg').hidden = true;
+    if (!editing) return;
+    document.activeElement && document.activeElement.blur();
+    if (!editing.title && !editing.body.trim()) { data.notes = data.notes.filter(n => n !== editing); save(); }
+    editing = null;
     renderNotes();
+    await Anim.noteClose($('#editor'));
+    $('#editor').hidden = true;
+    document.body.classList.remove('editing');
   }
-  $('#sheet').addEventListener('submit', e => {
-    e.preventDefault();
-    const title = $('#note-title').value.trim(), body = $('#note-body').value;
-    if (editing) Object.assign(editing, { title, body, updated: Date.now() });
-    else if (title || body.trim()) data.notes.push({ id: id(), title, body, updated: Date.now() });
-    save(); closeNote();
+  $('#note-title').addEventListener('input', saveNote);
+  $('#note-body').addEventListener('input', saveNote);
+  // Return in the title jumps down to the text, like the Notes app
+  $('#note-title').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#note-body').focus(); } });
+  $('#note-back').addEventListener('click', closeNote);
+  $('#note-done').addEventListener('click', () => document.activeElement && document.activeElement.blur());
+  $('#note-delete').addEventListener('click', async () => {
+    if (!editing) return;
+    data.notes = data.notes.filter(n => n !== editing); save();
+    editing.title = ''; editing.body = '';
+    closeNote();
   });
-  $('#note-cancel').addEventListener('click', closeNote);
-  $('#sheet-bg').addEventListener('click', closeNote);
-  $('#note-delete').addEventListener('click', () => {
-    data.notes = data.notes.filter(n => n !== editing); save(); closeNote();
-  });
+  // Swipe right from the left edge to go back
+  let ex = null;
+  $('#editor').addEventListener('touchstart', e => { const x = e.touches[0].clientX; ex = x < 40 ? x : null; }, { passive: true });
+  $('#editor').addEventListener('touchend', e => { if (ex !== null && e.changedTouches[0].clientX - ex > 80) closeNote(); ex = null; });
 
   /* ---------- Switching views ---------- */
   const render = { day: renderDay, month: renderMonth, notes: renderNotes };

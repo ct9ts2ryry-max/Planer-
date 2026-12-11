@@ -53,24 +53,25 @@
 
     <!-- NOTES VIEW -->
     <section class="view" id="view-notes" hidden>
-      <input type="search" id="note-search" placeholder="Search notes">
       <ul class="notes" id="notes"></ul>
     </section>
   </main>
 
   <button class="fab" id="fab" aria-label="New note" hidden>+</button>
 
-  <div class="sheet-bg" id="sheet-bg" hidden></div>
-  <form class="sheet" id="sheet" hidden>
-    <input type="text" class="title-input" id="note-title" placeholder="Title">
-    <textarea id="note-body" placeholder="Write anything…"></textarea>
-    <div class="sheet-actions">
-      <button type="button" class="btn danger" id="note-delete">Delete</button>
+  <!-- NOTE EDITOR: a full screen page, just the note -->
+  <div class="editor" id="editor" hidden>
+    <div class="editor-bar">
+      <button type="button" class="link-btn" id="note-back"><span aria-hidden="true">&#8249;</span> Notes</button>
       <span class="spacer"></span>
-      <button type="button" class="btn ghost" id="note-cancel">Cancel</button>
-      <button class="btn">Save</button>
+      <button type="button" class="link-btn" id="note-delete" aria-label="Delete note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+      <button type="button" class="link-btn strong" id="note-done">Done</button>
     </div>
-  </form>
+    <p class="editor-date" id="note-date"></p>
+    <input type="text" class="editor-title" id="note-title" placeholder="Title" autocomplete="off">
+    <textarea class="editor-body" id="note-body" placeholder="Start writing…"></textarea>
+  </div>
 
   <footer class="tabbar">
     <nav role="tablist">
