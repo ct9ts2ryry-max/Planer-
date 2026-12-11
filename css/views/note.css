@@ -152,37 +152,110 @@
 
 /* =========================================================
    BACKGROUND IMAGE  –  a painting behind the note, text written
-   straight on top of it (no box).
-   To turn it on:
-     1. put your picture in the images folder, e.g. images/note.jpg
-     2. in index.html add  data-scene="image"  to the note page:
-        <div class="note-page" id="editor" data-scene="image" hidden>
+   straight on top of it (no box), with branches swaying in the wind.
+   To turn it on, in index.html give the note page:
+       data-scene="image"                    the picture
+       data-fx="sway light leaves"           any of these effects, or none
    ========================================================= */
 .note-page[data-scene="image"] {
   --note-image:      url("../../images/note.jpg");   /* your picture */
-  --note-image-pos:  center;      /* which part stays in view: center, top, bottom, 30% 70%... */
-  --note-scrim:      .42;         /* how much the picture is darkened behind the text (0 = not at all) */
-  --note-blur:       0px;         /* blur the picture a little to calm it down, e.g. 2px */
+  --note-image-size: auto 115%;   /* bigger than 100% = zoomed in */
+  --note-image-pos:  center bottom; /* bottom = the top of the picture (branches) moves up */
+  --note-scrim:      .38;         /* how much the picture is darkened behind the text (0 = not at all) */
+
+  --note-sway:        1.1deg;     /* how far the branches swing */
+  --note-sway-speed:  7s;         /* one swing back and forth */
+  --note-sway-reach:  62%;        /* how far down the picture the swaying part goes */
+  --note-light-speed: 9s;         /* sun rays slowly brighten and fade */
+  --note-leaf-color:  #c9d86a;
+  --note-leaf-speed:  14s;        /* how long a leaf takes to fall */
+
   --note-ink:        #fbf5e4;     /* text color */
-  --note-ink-soft:   rgb(251 245 228 / .8);
+  --note-ink-soft:   rgb(251 245 228 / .82);
   --note-gold:       #ecd08a;
   --note-rule:       transparent; /* writing lines off, so you see the picture */
   --note-frame:      none;
   --note-title-size: 30px;
-  background: #2a2a22;
+  background: #1e2a1c;
 }
-/* the picture itself */
-.note-page[data-scene="image"]::after {
-  inset: calc(var(--note-blur) * -3);           /* hides blurry edges */
-  opacity: 1; mix-blend-mode: normal;
-  background:
-    linear-gradient(to bottom,
-      rgb(0 0 0 / calc(var(--note-scrim) * .9)),
-      rgb(0 0 0 / var(--note-scrim)) 40%,
-      rgb(0 0 0 / calc(var(--note-scrim) * .6)) 100%),
-    var(--note-image) var(--note-image-pos) / cover no-repeat;
-  filter: blur(var(--note-blur));
+.note-page[data-scene="image"]::after { display: none; }
+:root[data-theme="dark"] .note-page[data-scene="image"] { --note-scrim: .55; }
+
+/* the layers of the picture, back to front */
+.note-scene { display: none; position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.note-page[data-scene="image"] .note-scene { display: block; }
+.scene-layer {
+  position: absolute; inset: -3%;
+  background: var(--note-image) var(--note-image-pos) / var(--note-image-size) no-repeat;
 }
+/* a copy of the top of the picture that swings from the top edge */
+.scene-sway { display: none; }
+.note-page[data-fx~="sway"] .scene-sway {
+  display: block; transform-origin: 50% 0;
+  -webkit-mask-image: linear-gradient(#000 0, #000 calc(var(--note-sway-reach) - 20%), transparent var(--note-sway-reach));
+          mask-image: linear-gradient(#000 0, #000 calc(var(--note-sway-reach) - 20%), transparent var(--note-sway-reach));
+  animation: note-sway var(--note-sway-speed) ease-in-out infinite;
+}
+@keyframes note-sway {
+  0%, 100% { transform: skewX(0deg); }
+  25%      { transform: skewX(var(--note-sway)) translateX(1px); }
+  55%      { transform: skewX(calc(var(--note-sway) * -.5)); }
+  75%      { transform: skewX(calc(var(--note-sway) * .7)) translateX(-1px); }
+}
+
+/* soft sun rays that slowly brighten and fade */
+.scene-light { display: none; }
+.note-page[data-fx~="light"] .scene-light {
+  display: block; position: absolute; inset: -20%;
+  background: repeating-linear-gradient(115deg,
+      transparent 0 9%, rgb(255 250 210 / .32) 11%, transparent 14%,
+      transparent 20%, rgb(255 250 210 / .2) 22%, transparent 26%);
+  filter: blur(10px); mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(ellipse at 65% 60%, #000 10%, transparent 60%);
+          mask-image: radial-gradient(ellipse at 65% 60%, #000 10%, transparent 60%);
+  animation: note-light var(--note-light-speed) ease-in-out infinite;
+}
+@keyframes note-light {
+  0%, 100% { opacity: .5; transform: translateX(0); }
+  50%      { opacity: 1;  transform: translateX(3%); }
+}
+
+/* little leaves drifting down */
+.scene-leaves { display: none; }
+.note-page[data-fx~="leaves"] .scene-leaves { display: block; position: absolute; inset: 0; }
+.scene-leaves i {
+  position: absolute; top: -30px; left: var(--x);
+  width: 12px; height: 19px; border-radius: 0 100% 0 100%;
+  background: var(--note-leaf-color); opacity: .85;
+  box-shadow: inset -2px 0 0 rgb(0 0 0 / .12);
+  animation: note-leaf calc(var(--note-leaf-speed) * var(--s, 1)) linear var(--d, 0s) infinite;
+}
+.scene-leaves i:nth-child(1) { --x: 12%; --d: -2s;  --s: 1.1; }
+.scene-leaves i:nth-child(2) { --x: 30%; --d: -9s;  --s: .9; }
+.scene-leaves i:nth-child(3) { --x: 48%; --d: -5s;  --s: 1.2; }
+.scene-leaves i:nth-child(4) { --x: 66%; --d: -12s; --s: 1; }
+.scene-leaves i:nth-child(5) { --x: 82%; --d: -7s;  --s: .85; }
+.scene-leaves i:nth-child(6) { --x: 92%; --d: -1s;  --s: 1.3; }
+.scene-leaves i:nth-child(7) { --x: 5%;  --d: -11s; --s: .95; }
+.scene-leaves i:nth-child(8) { --x: 38%; --d: -4s;  --s: 1.15; }
+.scene-leaves i:nth-child(9) { --x: 74%; --d: -13s; --s: .9; }
+@keyframes note-leaf {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  25%  { transform: translate(28px, 25vh) rotate(120deg); }
+  50%  { transform: translate(-12px, 50vh) rotate(220deg); }
+  75%  { transform: translate(22px, 75vh) rotate(330deg); }
+  100% { transform: translate(-6px, 105vh) rotate(420deg); }
+}
+
+/* darkens the picture a little so the text stays readable */
+.scene-shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom,
+    rgb(0 0 0 / calc(var(--note-scrim) * .9)),
+    rgb(0 0 0 / var(--note-scrim)) 40%,
+    rgb(0 0 0 / calc(var(--note-scrim) * .5)) 100%);
+}
+
 /* a soft shadow around the letters keeps them readable on any picture */
 .note-page[data-scene="image"] .note-sheet {
   text-shadow: 0 1px 2px rgb(0 0 0 / .55), 0 0 22px rgb(0 0 0 / .45);
@@ -191,4 +264,3 @@
   --btn-bg: rgb(20 20 14 / .35); --btn-color: var(--note-ink); --btn-border: 1.5px solid var(--note-gold);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
 }
-:root[data-theme="dark"] .note-page[data-scene="image"] { --note-scrim: .55; }

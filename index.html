@@ -63,6 +63,13 @@
 
   <!-- SINGLE NOTE PAGE: full screen, just the note. Its look lives in css/views/note.css -->
   <div class="note-page" id="editor" hidden>  <!-- add data-scene="image" to show a picture behind the note (see css/views/note.css) -->
+    <div class="note-scene" aria-hidden="true">
+      <div class="scene-layer scene-still"></div>
+      <div class="scene-layer scene-sway"></div>
+      <div class="scene-light"></div>
+      <div class="scene-leaves"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="scene-shade"></div>
+    </div>
     <div class="note-bar">
       <button type="button" class="btn btn-soft note-back" id="note-back"><span aria-hidden="true">&#8249;</span> Notes</button>
       <span class="spacer"></span>
