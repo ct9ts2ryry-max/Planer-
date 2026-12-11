@@ -188,10 +188,10 @@
     document.activeElement && document.activeElement.blur();
     if (!editing.title && !editing.body.trim()) { data.notes = data.notes.filter(n => n !== editing); save(); }
     editing = null;
+    document.body.classList.remove('editing');
     renderNotes();
     await Anim.noteClose($('#editor'));
     $('#editor').hidden = true;
-    document.body.classList.remove('editing');
   }
   $('#note-title').addEventListener('input', saveNote);
   $('#note-body').addEventListener('input', saveNote);
