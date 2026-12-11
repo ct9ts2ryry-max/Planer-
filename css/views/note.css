@@ -6,7 +6,7 @@
    ========================================================= */
 
 /* The page's own fonts (Google Fonts). Swap them here. */
-@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Federant&family=Uncial+Antiqua&family=Ruslan+Display&display=swap");
 
 .note-page {
   /* ---- Parchment ---- */
@@ -251,16 +251,116 @@
 .scene-shade {
   position: absolute; inset: 0;
   background: linear-gradient(to bottom,
-    rgb(0 0 0 / calc(var(--note-scrim) * .9)),
-    rgb(0 0 0 / var(--note-scrim)) 40%,
-    rgb(0 0 0 / calc(var(--note-scrim) * .5)) 100%);
+    rgb(var(--note-shade, 0 0 0) / calc(var(--note-scrim) * .9)),
+    rgb(var(--note-shade, 0 0 0) / var(--note-scrim)) 40%,
+    rgb(var(--note-shade, 0 0 0) / calc(var(--note-scrim) * .5)) 100%);
 }
 
 /* a soft shadow around the letters keeps them readable on any picture */
 .note-page[data-scene="image"] .note-sheet {
-  text-shadow: 0 1px 2px rgb(0 0 0 / .55), 0 0 22px rgb(0 0 0 / .45);
+  text-shadow: var(--note-text-shadow, 0 1px 2px rgb(0 0 0 / .55), 0 0 22px rgb(0 0 0 / .45));
 }
 .note-page[data-scene="image"] .note-bar .btn-soft {
   --btn-bg: rgb(20 20 14 / .35); --btn-color: var(--note-ink); --btn-border: 1.5px solid var(--note-gold);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
 }
+
+/* fireflies: the leaves become small glowing lights that float about */
+.note-page[data-fx~="fireflies"] .scene-leaves { display: block; position: absolute; inset: 0; }
+.note-page[data-fx~="fireflies"] .scene-leaves i {
+  top: auto; bottom: 8%; width: 5px; height: 5px; border-radius: 50%;
+  background: #fff4b0; box-shadow: 0 0 8px 3px rgb(255 240 150 / .7);
+  animation: note-firefly calc(var(--note-leaf-speed) * var(--s, 1)) ease-in-out var(--d, 0s) infinite;
+}
+@keyframes note-firefly {
+  0%   { transform: translate(0, 0);         opacity: 0; }
+  15%  { opacity: 1; }
+  35%  { transform: translate(18px, -18vh);  opacity: .3; }
+  55%  { transform: translate(-14px, -30vh); opacity: 1; }
+  80%  { transform: translate(10px, -44vh);  opacity: .6; }
+  100% { transform: translate(-6px, -55vh);  opacity: 0; }
+}
+
+/* =========================================================
+   STYLES  –  a drawn border plus its own colors and fonts.
+   Choose one in index.html:   data-style="folk" | "gilded" | "knot"
+   The borders are drawings in images/frames/ (open them to edit).
+   ========================================================= */
+.note-frame, .note-arch { display: none; }
+.note-page[data-style] {
+  --note-border-w: 40px;        /* thickness of the drawn border */
+  --note-top: env(safe-area-inset-top);
+  --note-bottom: env(safe-area-inset-bottom);
+}
+.note-page[data-style] .note-frame {
+  display: block; position: absolute; z-index: 1; pointer-events: none;
+  top: var(--note-top); bottom: var(--note-bottom); left: 0; right: 0;
+  border: var(--note-border-w) solid transparent;
+  border-image: var(--note-border) 80 / var(--note-border-w) round;
+}
+.note-page[data-style] .note-scene {
+  top: calc(var(--note-top) + var(--note-border-w) - 2px); bottom: calc(var(--note-bottom) + var(--note-border-w) - 2px);
+  left: calc(var(--note-border-w) - 2px); right: calc(var(--note-border-w) - 2px);
+}
+.note-page[data-style] .note-bar {
+  padding: calc(var(--note-top) + var(--note-border-w) + var(--space-2)) calc(var(--note-border-w) + var(--space-2)) var(--space-2);
+}
+.note-page[data-style] .note-sheet {
+  padding: var(--space-4) calc(var(--note-border-w) + var(--space-4)) calc(var(--note-bottom) + var(--note-border-w) + var(--space-4));
+}
+.note-page[data-style] .note-title-input { font-family: var(--note-title-font); }
+
+/* ---- 1. Folk print: tulips on a gold band, like an old lithograph calendar ---- */
+.note-page[data-style="folk"] {
+  --note-border:     url("../../images/frames/folk.svg");
+  --note-image:      url("../../images/styles/folk.jpg");
+  --note-title-font: "Federant", Georgia, serif;
+  --note-flourish:   "❧";
+  --note-gold:       #f3d27a;
+  --note-scrim:      .34;
+  background: #1d6672;
+}
+
+/* ---- 2. Gilded manuscript: gold leaf with red pen scrolls and an arched window ---- */
+.note-page[data-style="gilded"] {
+  --note-border:     url("../../images/frames/gilded.svg");
+  --note-image:      url("../../images/styles/gilded.jpg");
+  --note-title-font: "Uncial Antiqua", Georgia, serif;
+  --note-title-size: 28px;
+  --note-flourish:   "✥";
+  --note-ink:        #33200f;
+  --note-ink-soft:   #6b4a2a;
+  --note-gold:       #9c2f18;
+  --note-shade:      250 242 220;   /* a light veil instead of a dark one */
+  --note-scrim:      .5;
+  --note-text-shadow: 0 0 10px rgb(255 250 235 / .9), 0 0 2px rgb(255 250 235 / .9);
+  --note-leaf-color: #d9a640;
+  background: #6e1f12;
+}
+.note-page[data-style="gilded"] .note-bar .btn-soft { --btn-bg: rgb(244 215 126 / .85); --btn-color: #5a1a0e; --btn-border: 1.5px solid #9c2f18; }
+.note-page[data-style="gilded"] .note-arch {
+  display: block; position: absolute; z-index: 1; pointer-events: none;
+  top: calc(var(--note-top) + var(--note-border-w) - 1px);
+  left: calc(var(--note-border-w) - 1px); width: calc(100% - 2 * var(--note-border-w) + 2px); height: auto;
+}
+.note-page[data-style="gilded"] .note-bar { padding-top: calc(var(--note-top) + var(--note-border-w) + 4px); }
+.note-page[data-style="gilded"] .note-bar .note-back { margin-left: -8px; }
+.note-page[data-style="gilded"] .note-sheet { padding-top: 56px; }
+
+/* ---- 3. Knotwork: an interlaced chain border around a moonlit night ---- */
+.note-page[data-style="knot"] {
+  --note-border:     url("../../images/frames/knot.svg");
+  --note-image:      url("../../images/styles/knot.jpg");
+  --note-title-font: "Ruslan Display", Georgia, serif;
+  --note-flourish:   "✦";
+  --note-ink:        #f3f1ff;
+  --note-ink-soft:   rgb(220 226 255 / .85);
+  --note-gold:       #efbf45;
+  --note-shade:      6 10 40;
+  --note-scrim:      .3;
+  background: #e59aac;
+}
+.note-page[data-style] { --note-image-size: cover; }
+.note-page[data-style="folk"]   { --note-title-size: 26px; }
+.note-page[data-style="gilded"] { --note-title-size: 24px; }
+.note-page[data-style="knot"]   { --note-title-size: 21px; }

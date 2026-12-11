@@ -70,6 +70,18 @@
       <div class="scene-leaves"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="scene-shade"></div>
     </div>
+    <div class="note-frame" aria-hidden="true"></div>
+    <svg class="note-arch" viewBox="0 0 300 120" aria-hidden="true">
+      <defs>
+        <linearGradient id="arch-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1cf6a"/><stop offset=".5" stop-color="#d9a640"/><stop offset="1" stop-color="#f4d77e"/></linearGradient>
+        <pattern id="arch-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 3.5 H7" stroke="#9c2f18" stroke-width="1" opacity=".45"/></pattern>
+      </defs>
+      <path d="M0 0 H300 V120 C300 40 230 14 150 14 C70 14 0 40 0 120 Z" fill="url(#arch-gold)"/>
+      <path d="M0 0 H300 V120 C300 40 230 14 150 14 C70 14 0 40 0 120 Z" fill="url(#arch-hatch)"/>
+      <path d="M300 120 C300 40 230 14 150 14 C70 14 0 40 0 120" fill="none" stroke="#9c2f18" stroke-width="2.5"/>
+      <path d="M292 120 C292 48 226 22 150 22 C74 22 8 48 8 120" fill="none" stroke="#9c2f18" stroke-width="1" opacity=".7"/>
+      <path d="M150 2 l8 10 l-8 10 l-8 -10 z" fill="#9c2f18"/><circle cx="150" cy="12" r="2.5" fill="#f4d77e"/>
+    </svg>
     <div class="note-bar">
       <button type="button" class="btn btn-soft note-back" id="note-back"><span aria-hidden="true">&#8249;</span> Notes</button>
       <span class="spacer"></span>

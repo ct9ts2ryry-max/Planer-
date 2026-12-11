@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 240 240" width="240" height="240">
+<defs>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1cf6a"/><stop offset=".45" stop-color="#d9a640"/><stop offset=".7" stop-color="#f4d77e"/><stop offset="1" stop-color="#c38f2e"/></linearGradient>
+<filter id="leaf" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .32  0 0 0 0 .08  0 0 0 -1.6 .9"/><feComposite in2="SourceGraphic" operator="in"/><feBlend in="SourceGraphic" mode="multiply"/></filter><g id="c"><path d="M0 80 V0 H80 V3 H3 V80 Z" fill="#6e1f12"/><path d="M3 80 V3 H80 V68 H68 V80 Z" fill="url(#gl)"/><path d="M68 80 V68 H80 V71 H71 V80 Z" fill="#9c2f18"/><path d="M71 80 V71 H80 V74 H74 V80 Z" fill="#f4d77e"/><g fill="none" stroke="#9c2f18"><ellipse cx="36" cy="36" rx="24" ry="24" stroke-width="2.4"/><ellipse cx="36" cy="36" rx="17" ry="17" stroke-width="1.6"/><ellipse cx="36" cy="36" rx="9" ry="9" stroke-width="2.4"/></g>
+<g stroke="#9c2f18" stroke-width="1" opacity=".8"><path d="M54.0 36.0 L59.0 36.0"/><path d="M50.6 46.6 L54.6 49.5"/><path d="M41.6 53.1 L43.1 57.9"/><path d="M30.4 53.1 L28.9 57.9"/><path d="M21.4 46.6 L17.4 49.5"/><path d="M18.0 36.0 L13.0 36.0"/><path d="M21.4 25.4 L17.4 22.5"/><path d="M30.4 18.9 L28.9 14.1"/><path d="M41.6 18.9 L43.1 14.1"/><path d="M50.6 25.4 L54.6 22.5"/></g>
+<circle cx="36" cy="36" r="3" fill="#9c2f18"/></g><g id="e"><rect x="80" y="0" width="80" height="3" fill="#6e1f12"/><rect x="80" y="3" width="80" height="65" fill="url(#gl)"/><rect x="80" y="68" width="80" height="3" fill="#9c2f18"/><rect x="80" y="71" width="80" height="3" fill="#f4d77e"/>
+<g fill="none" stroke="#9c2f18" stroke-width="2.4" stroke-linecap="round">
+<path d="M80 44 C92 18 108 18 112 34 C115 46 104 50 100 42"/>
+<path d="M160 36 C148 62 132 62 128 46 C125 34 136 30 140 38"/>
+<path d="M112 34 C118 48 124 34 128 46"/>
+</g>
+<g stroke="#9c2f18" stroke-width="1.1" stroke-linecap="round" opacity=".8">
+<path d="M88 30 l5 4 M93 24 l3 5 M99 21 l1 6 M105 21 l-1 6 M152 50 l-5 -4 M147 56 l-3 -5 M141 59 l-1 -6 M135 59 l1 -6"/>
+</g>
+<path d="M84 60 q6 -4 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0" stroke="#9c2f18" stroke-width="1" fill="none" opacity=".55"/>
+<path d="M84 18 q6 -4 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0" stroke="#9c2f18" stroke-width="1" fill="none" opacity=".55"/></g></defs>
+<g filter="url(#leaf)"><use href="#c"/><use href="#c" transform="rotate(90 120 120)"/><use href="#c" transform="rotate(180 120 120)"/><use href="#c" transform="rotate(270 120 120)"/>
+<use href="#e"/><use href="#e" transform="rotate(90 120 120)"/><use href="#e" transform="rotate(180 120 120)"/><use href="#e" transform="rotate(270 120 120)"/>
+</g></svg>

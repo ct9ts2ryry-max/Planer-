@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 240 240" width="240" height="240">
+<defs><g id="c"><path d="M0 80 V0 H80 V13 H13 V80 Z" fill="#1d6672"/><path d="M13 80 V13 H80 V17 H17 V80 Z" fill="#c8412f"/><path d="M17 80 V17 H80 V61 H61 V80 Z" fill="#e9b03c"/><path d="M61 80 V61 H80 V64 H64 V80 Z" fill="#c8412f"/><path d="M64 80 V64 H80 V73 H73 V80 Z" fill="#1d6672"/><path d="M73 80 V73 H80 V76 H76 V80 Z" fill="#f3d27a"/><rect x="13" y="13" width="51" height="51" fill="#c8412f"/><rect x="19" y="19" width="39" height="39" fill="#1d6672" stroke="#f3d27a" stroke-width="2"/>
+<path d="M38.5 24 L53 38.5 L38.5 53 L24 38.5Z" fill="#e9b03c" stroke="#7c1f16" stroke-width="1.2"/><circle cx="38.5" cy="38.5" r="4" fill="#c8412f"/></g><g id="e"><rect x="80" y="0" width="80" height="13" fill="#1d6672"/><rect x="80" y="13" width="80" height="4" fill="#c8412f"/><rect x="80" y="17" width="80" height="44" fill="#e9b03c"/><rect x="80" y="61" width="80" height="3" fill="#c8412f"/><rect x="80" y="64" width="80" height="9" fill="#1d6672"/><rect x="80" y="73" width="80" height="3" fill="#f3d27a"/>
+<path d="M94 40 C100 26 110 24 112 34 C106 32 100 36 94 40Z" fill="#1d6672"/>
+<path d="M146 40 C140 26 130 24 128 34 C134 32 140 36 146 40Z" fill="#1d6672"/>
+<path d="M120 20 C114 26 106 30 108 44 C109 52 115 57 120 58 C125 57 131 52 132 44 C134 30 126 26 120 20Z" fill="#c8412f" stroke="#7c1f16" stroke-width="1.2"/>
+<path d="M120 30 C115 38 115 48 120 54 C125 48 125 38 120 30Z" fill="#1d6672"/>
+<circle cx="120" cy="46" r="2.6" fill="#f3d27a"/>
+<path d="M108 44 L100 46 M132 44 L140 46" stroke="#7c1f16" stroke-width="1.2"/><circle cx="81" cy="39" r="3.4" fill="#c8412f"/><circle cx="81" cy="39" r="1.6" fill="#f3d27a"/><circle cx="159" cy="39" r="3.4" fill="#c8412f"/><circle cx="159" cy="39" r="1.6" fill="#f3d27a"/></g></defs>
+<use href="#c"/><use href="#c" transform="rotate(90 120 120)"/><use href="#c" transform="rotate(180 120 120)"/><use href="#c" transform="rotate(270 120 120)"/>
+<use href="#e"/><use href="#e" transform="rotate(90 120 120)"/><use href="#e" transform="rotate(180 120 120)"/><use href="#e" transform="rotate(270 120 120)"/>
+</svg>
