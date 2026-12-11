@@ -1,38 +1,54 @@
 /* =========================================================
-   SINGLE NOTE PAGE  –  its own look: a sheet of lined notebook paper.
-   Everything you might want to change is in the settings block
-   right below. The rest of the file uses those settings.
+   SINGLE NOTE PAGE  –  its own look: a page from an old storybook.
+   Aged parchment, ink-brown text, gold flourishes, a wax-seal
+   "Done" button. Everything you might want to change is in the
+   settings block right below; the rest of the file uses them.
    ========================================================= */
 
+/* The page's own fonts (Google Fonts). Swap them here. */
+@import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap");
+
 .note-page {
-  /* ---- Paper ---- */
-  --note-paper:        #fffdf8;                 /* page color */
-  --note-text:         var(--color-text);
-  --note-rule:         #ebe4f3;                 /* the writing lines (transparent = no lines) */
-  --note-margin-line:  rgb(255 92 138 / .45);   /* the pink line on the left (transparent = none) */
+  /* ---- Parchment ---- */
+  --note-paper:        #f2e4c4;                 /* main parchment color */
+  --note-paper-edge:   rgb(120 80 30 / .28);    /* darker, burnt edges */
+  --note-grain:        .10;                     /* paper grain strength (0 = smooth) */
+  --note-ink:          #3b2816;                 /* text color */
+  --note-ink-soft:     #7a6044;                 /* date, placeholders */
+  --note-rule:         rgb(122 96 68 / .16);    /* writing lines (transparent = no lines) */
+  --note-gold:         #a8823a;                 /* frame, flourish, button borders */
+  --note-frame:        3px double var(--note-gold);  /* border around the page (none = off) */
   --note-line-height:  30px;                    /* distance between writing lines */
-  --note-pad-x:        30px;                    /* space between screen edge and text */
+  --note-pad-x:        34px;                    /* space between screen edge and text */
 
-  /* ---- Text ---- */
-  --note-title-font:   var(--font-heading);
-  --note-title-size:   28px;
-  --note-text-size:    17px;
-  --note-title-mark:   var(--color-accent);     /* small bar under the title (transparent = none) */
+  /* ---- Fonts & sizes ---- */
+  --note-title-font:   "IM Fell English", Georgia, serif;
+  --note-body-font:    "EB Garamond", Georgia, serif;
+  --note-ui-font:      "Cinzel", Georgia, serif;     /* buttons */
+  --note-title-size:   32px;
+  --note-text-size:    20px;
+  --note-flourish:     "❦";                     /* the ornament under the title */
 
-  /* ---- Top buttons ---- */
-  --note-bar-bg:       rgb(255 253 248 / .82);  /* see-through bar behind the buttons */
-  --note-tint:         var(--color-primary);    /* color of "Notes" and trash buttons */
+  /* ---- Wax seal (the Done button) ---- */
+  --note-seal:         #8c1d2a;
+  --note-seal-text:    #f6e7c8;
 
   /* ---- Shared button settings, changed only on this page ---- */
   --btn-radius:        var(--radius-pill);
   --btn-height:        40px;
   --btn-pad-x:         var(--space-4);
+  --btn-weight:        700;
 }
 :root[data-theme="dark"] .note-page {
-  --note-paper:        #1b1426;
-  --note-rule:         #2b2140;
-  --note-margin-line:  rgb(255 122 160 / .35);
-  --note-bar-bg:       rgb(27 20 38 / .82);
+  /* by candlelight: dark old leather with gold ink */
+  --note-paper:        #241a12;
+  --note-paper-edge:   rgb(0 0 0 / .55);
+  --note-grain:        .14;
+  --note-ink:          #efdfb9;
+  --note-ink-soft:     #b49a6e;
+  --note-rule:         rgb(212 175 100 / .12);
+  --note-gold:         #c9a24e;
+  --note-seal:         #a3263a;
 }
 
 /* ---------- The page itself ---------- */
@@ -40,15 +56,26 @@
   position: fixed; inset: 0; z-index: 100;
   height: 100vh; height: 100dvh;
   display: flex; flex-direction: column;
-  background: var(--note-paper); color: var(--note-text);
+  color: var(--note-ink);
+  background-color: var(--note-paper);
+  background-image: radial-gradient(ellipse at 50% 45%, transparent 55%, var(--note-paper-edge) 100%);
 }
 .note-page[hidden] { display: none; }
 
-/* the pink margin line running down the page */
+/* paper grain: a tiny noise pattern on top of the parchment */
+.note-page::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  opacity: var(--note-grain); mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-theme="dark"] .note-page::after { mix-blend-mode: screen; }
+
+/* the gold double frame around the page */
 .note-page::before {
-  content: ""; position: absolute; top: 0; bottom: 0; z-index: 0; pointer-events: none;
-  left: max(calc(var(--note-pad-x) - 12px), calc(50vw - 320px + var(--note-pad-x) - 12px));
-  border-left: 2px solid var(--note-margin-line);
+  content: ""; position: absolute; pointer-events: none; z-index: 1;
+  top: calc(env(safe-area-inset-top) + 62px); bottom: calc(env(safe-area-inset-bottom) + 12px);
+  left: max(12px, calc(50vw - 320px + 12px)); right: max(12px, calc(50vw - 320px + 12px));
+  border: var(--note-frame); border-radius: 6px;
 }
 
 /* ---------- Top bar: Notes / trash / Done ---------- */
@@ -56,26 +83,38 @@
   position: relative; z-index: 2;
   display: flex; align-items: center; gap: var(--space-2);
   padding: calc(env(safe-area-inset-top) + var(--space-2)) var(--space-3) var(--space-2);
-  background: var(--note-bar-bg);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
 }
 .note-bar .spacer { flex: 1; }
-.note-bar .btn-soft { --btn-color: var(--note-tint); }
-.note-back { padding-left: var(--space-3); }
-.note-back span { font-size: 28px; line-height: 0; margin-top: -3px; }
+.note-bar .btn { font-family: var(--note-ui-font); letter-spacing: .04em; }
+.note-bar .btn-soft {
+  --btn-bg: transparent; --btn-color: var(--note-ink);
+  --btn-border: 1.5px solid var(--note-gold);
+}
+.note-back { padding-left: var(--space-3); font-size: 15px; }
+.note-back span { font-size: 26px; line-height: 0; margin-top: -3px; }
 
-/* "Done" only shows while you are typing, like on iPhone */
-.note-done { transition: opacity var(--anim-fast) var(--ease-out), transform var(--anim-fast) var(--ease-out); }
-.note-page:not(:focus-within) .note-done { opacity: 0; transform: scale(.8); pointer-events: none; }
+/* "Done" is a red wax seal and only shows while you are typing */
+.note-done {
+  --btn-bg: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--note-seal) 70%, white), var(--note-seal) 60%);
+  --btn-color: var(--note-seal-text);
+  --btn-shadow: 0 2px 0 rgb(0 0 0 / .25), inset 0 0 0 3px rgb(0 0 0 / .12);
+  font-size: 14px;
+  transition: opacity var(--anim-fast) var(--ease-out), transform var(--anim-speed) var(--anim-easing);
+}
+.note-page:not(:focus-within) .note-done { opacity: 0; transform: scale(.6) rotate(-20deg); pointer-events: none; }
 
 /* ---------- Writing area ---------- */
 .note-sheet {
   position: relative; z-index: 1; flex: 1; min-height: 0;
   display: flex; flex-direction: column;
   width: 100%; max-width: 640px; margin: 0 auto;
-  padding: var(--space-3) var(--note-pad-x) env(safe-area-inset-bottom);
+  padding: var(--space-5) var(--note-pad-x) calc(env(safe-area-inset-bottom) + 20px);
 }
-.note-date { align-self: flex-start; margin-bottom: var(--space-4); }
+.note-page .note-date {
+  --chip-bg: transparent; --chip-color: var(--note-ink-soft);
+  align-self: center; padding: 0; margin-bottom: var(--space-2);
+  font-family: var(--note-body-font); font-style: italic; font-size: 15px; font-weight: 400;
+}
 
 .note-page .note-title-input,
 .note-page .note-body-input {
@@ -84,20 +123,29 @@
 }
 .note-page .note-title-input {
   font-family: var(--note-title-font); font-size: var(--note-title-size);
-  font-weight: var(--heading-weight); line-height: 1.2; letter-spacing: -.01em;
+  font-weight: 400; line-height: 1.2; text-align: center;
 }
+/* the ornament under the title:  ———— ❦ ———— */
 .note-title-mark {
-  width: 36px; height: 4px; border-radius: var(--radius-pill);
-  background: var(--note-title-mark); margin: var(--space-3) 0 var(--space-2);
+  display: flex; align-items: center; gap: var(--space-3);
+  color: var(--note-gold); margin: var(--space-2) auto var(--space-3); width: 70%;
 }
+.note-title-mark::before, .note-title-mark::after {
+  content: ""; flex: 1; height: 1px;
+  background: linear-gradient(to var(--dir, right), transparent, var(--note-gold));
+}
+.note-title-mark::after { --dir: left; }
+.note-title-mark span::before { content: var(--note-flourish); font-size: 22px; line-height: 1; }
+
 /* the writing lines scroll together with the text */
 .note-page .note-body-input {
   flex: 1; min-height: 0; resize: none;
+  font-family: var(--note-body-font);
   font-size: var(--note-text-size); line-height: var(--note-line-height);
   background-image: linear-gradient(to bottom, transparent calc(var(--note-line-height) - 1px), var(--note-rule) 0);
   background-size: 100% var(--note-line-height);
   background-attachment: local;
 }
 .note-page .note-title-input::placeholder,
-.note-page .note-body-input::placeholder { color: var(--color-text-soft); opacity: .7; }
+.note-page .note-body-input::placeholder { color: var(--note-ink-soft); opacity: .8; font-style: italic; }
 .note-title-input:focus-visible, .note-body-input:focus-visible { outline: 0; }

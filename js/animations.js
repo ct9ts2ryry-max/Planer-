@@ -51,9 +51,9 @@ window.Anim = (() => {
 
     /* A note opens full screen: slides in from the right, like iPhone Notes */
     noteOpen(page) {
-      // the little accent bar under the title draws itself in after the page arrives
-      run(page.querySelector('.note-title-mark'), [{ width: '0px' }, { width: '36px' }],
-          { delay: speed() * 0.6, fill: 'backwards', easing: css('--ease-out') });
+      // the gold ornament under the title unfurls after the page arrives
+      run(page.querySelector('.note-title-mark'), [{ opacity: 0, transform: 'scaleX(.2)' }, { opacity: 1, transform: 'none' }],
+          { duration: speed() * 2, delay: speed() * 0.6, fill: 'backwards', easing: css('--ease-out') });
       return run(page, [{ transform: 'translateX(100%)' }, { transform: 'none' }], { easing: css('--ease-out') });
     },
     /* ...and slides back out when you go back to the list */
